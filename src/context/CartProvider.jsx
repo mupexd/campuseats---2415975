@@ -9,13 +9,26 @@ function CartProvider({ children }) {
   const total = cart.reduce((sum, line) => sum + line.item.price * line.qty, 0)
 
   function addToCart(item) {
+
+    const cartItem = {
+      ...item,
+      price: item.special && item.specialPrice != null
+        ? item.specialPrice
+        : item.price,
+    }
+
     setCart((prev) => {
       const existing = prev.find((line) => line.item.id === item.id)
+
       if (existing) {
         return prev.map((line) =>
-          line.item.id === item.id ? { ...line, qty: line.qty + 1 } : line)
+          line.item.id === item.id
+            ? { ...line, item: cartItem, qty: line.qty + 1 }
+            : line
+        )
       }
-      return [...prev, { item, qty: 1 }]
+
+      return [...prev, { item: cartItem, qty: 1 }]
     })
   }
 

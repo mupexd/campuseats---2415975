@@ -23,5 +23,12 @@ and asking for commands to update the wrong name tag.
 ## Week 4
 - Tool(s): Claude
 - What I asked for: Guide me to understand custom hooks and react router and how to apply it inside the campuseats
-- What I kept, changed or rejected, and why: I kept the useVendors and CartProvider. I changed the special prices and count down for different menus in json file because the price is too low and the count down is too long. 
-- One thing the AI got wrong and how I fixed it:The home page wasn’t obvious because it only appears as “Vendors” in the menu, so I didn’t know where it was until I asked.
+- What I kept, changed or rejected, and why: I kept the useVendors and CartProvider. I changed the special prices and count down for different menus in json  file because the price is too low and the count down is too long. 
+- One thing the AI got wrong and how I fixed it: The home page wasn’t obvious because it only appears as “Vendors” in the menu, so I didn’t know where it was until I asked.
+
+## Week 5
+
+- Tools(s): ChatGPT
+- What i asked for: Fixing bugs on the personal feature (Special prices with countdown)
+- What i kept, changed or rejected: I changed a few lines from the CartItem, MenuItemCard and CartProvider because the special price is not calculated for  items having special prices.
+- One thing AI got wrong and how i fixed it: The initial solution from the AI still gave the incorrect result. The cart still calculated the total using the item's original price instead of its special price. I fixed this by modifying the addToCart() function in CartProvider to apply the special price when available. I also updated MenuItemCard and CartItem to ensure the correct prices were displayed. After testing, the special price was correctly reflected in the cart total.
