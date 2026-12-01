@@ -32,3 +32,12 @@ and asking for commands to update the wrong name tag.
 - What i asked for: Fixing bugs on the personal feature (Special prices with countdown)
 - What i kept, changed or rejected: I changed a few lines from the CartItem, MenuItemCard and CartProvider because the special price is not calculated for  items having special prices.
 - One thing AI got wrong and how i fixed it: The initial solution from the AI still gave the incorrect result. The cart still calculated the total using the item's original price instead of its special price. I fixed this by modifying the addToCart() function in CartProvider to apply the special price when available. I also updated MenuItemCard and CartItem to ensure the correct prices were displayed. After testing, the special price was correctly reflected in the cart total.
+
+## Week 6
+
+- Tools(s): ChatGPT
+- What i asked for: I asked him how to access the data now it is stored inside the Firestore.
+- What i kept, rejected, or changed: I changed the suggested code provided by ChatGPT which modified a certain parts of the codes inside the SpecialsSection.jsx (my personal feature)
+- One thing AI got wrong and how i fixed it: The initial code suggested by ChatGPT still did not work because it still accessed vendor.menu from the json file. Now that the menu data is now migrated to Firestore, i modified it by using subscribeToMenu() to retrieve the menu data from the Firestore. The feature is now working again.
+
+

@@ -1,35 +1,39 @@
 import { Link } from 'react-router'
-import { useCart } from '../hooks/useCart.js'
+import { useMyOrders } from '../hooks/useMyOrders.js'
+import  OrderActions from '../components/OrderActions.jsx'
+import  OrderStatus  from '../components/OrderStatus.jsx'
 
 function OrdersPage() {
-  const { orders } = useCart()
 
-  if (orders.length === 0) {
+    const { orders, loading, error } = useMyOrders() // replaces useCart().orders
+
+    if (loading) { return <p className="muted"> Loading orders...</p> }
+    if (error) { return <p className="field-error"> {error} </p> }
+
+    if (orders.length === 0) {
+      return (
+        <p className="muted">
+          No orders yet. <Link to="/">Browse vendors</Link>
+        </p>
+      )
+    }
+
     return (
-      <p className="muted">
-        No orders yet. <Link to="/">Browse vendors</Link>
-      </p>
+      <>
+        <h2 className="section-title">My orders</h2>
+        <ul className="order-list">
+          {orders.map((order) => (
+            <li key={order.id} className="card">
+              <p className="cart-name">{order.vendorName} · pickup {order.pickupTime}</p>
+              <p className="muted">{order.items.map((i) => `${i.qty}× ${i.name}`).join(', ')}</p>
+              <p className="muted">Placed {order.createdAt ? order.createdAt.toDate().toLocaleString('en-MY') : 'just now'}</p>
+              <p className="price">RM {order.total.toFixed(2)}</p>
+              <OrderStatus status={order.status} />
+              {order.status === 'Received' && <OrderActions order={order} />}
+            </li>
+          ))}
+        </ul>
+      </>
     )
-  }
-
-  return (
-    <>
-      <h2 className="section-title">My orders</h2>
-      <ul className="order-list">
-        {orders.map((order) => (
-          <li key={order.id} className="card">
-            <h3>{order.name}: Mahallah {order.mahallah}</h3>
-            <p className="muted">Pickup at {order.pickupTime}</p>
-            <ul>
-              {order.lines.map((line) => (
-                <li key={line.item.id}>{line.qty} × {line.item.name}</li>
-              ))}
-            </ul>
-            <p className="price">Total: RM {order.total.toFixed(2)}</p>
-          </li>
-        ))}
-      </ul>
-    </>
-  )
 }
 export default OrdersPage
