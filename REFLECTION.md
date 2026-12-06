@@ -49,5 +49,32 @@ Answer: One benefit of splitting the UI into the small components is to provide 
 - The actual Firestore collection is accessed inside the subscribeToMenu() function in vendors.js using collection(db, 'vendors', vendorId, 'menu').
 - After receiving the menu data, the application filters the items using .filter() to display only items where special and available are both true.
 
+# Week 7 reflection
 
+1. Copy one rule from your firestore.rules (the order or the menu rule) and explain it line by line: who is allowed, and which condition stops everyone else.
+
+I chose the menu rule:
+
+```javascript
+match /menu/{itemId} {
+    allow read: if true;
+    allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
+}
+```
+
+- The `match /menu/{itemId}` statement means that the rule applies to individual menu documents under a vendor. The `allow read: if true` statement allows everyone to read menu information, including students and guests.
+- The `allow write` statement controls who can create, update or delete menu documents. The `isAdmin()` condition allows administrators to perform these operations. The `signedIn()` condition checks whether the user is authenticated, while `vendorOwner(vendorId) == request.auth.uid` checks whether the authenticated user's UID matches the vendor's owner UID.
+- If the user is neither an admin nor the owner of that vendor, the write operation will be denied.
+
+2. For users, vendors, menu and orders: who can read and who can write each one, according to your rules?
+
+- Users: Users can read their own documents, while administrators can read all user documents. Users can create their own accounts with the student role and update their own information without changing their role. Administrators can create, update and delete user documents.
+- Vendors: Everyone can read approved vendors. Vendor owners and administrators can also read vendor documents. Signed-in users can apply to become vendors. Vendor owners can update their own vendor information without changing the owner UID or approval status. Administrators can create, update and delete vendor documents.
+- Menu: Everyone can read menu documents, but only the vendor owner or administrator can create, update or delete menu items.
+- Orders: Students can read their own orders, while vendor owners can read orders belonging to their shops. Administrators can also read orders. Students can create their own orders, update the pickup time while the order is still Received, and delete their own orders while the status is Received. Vendor owners can update the order status.
+
+3. Why is hiding the vendor buttons in React not enough to stop a student changing a menu price? What actually stops it?
+
+- Hiding vendor buttons in React is not enough because it only controls what users can see and interact with on the frontend. A student could still try to modify the data using browser developer tools or send a direct request to Firestore.
+- Firestore Security Rules provide the actual protection because Firebase checks every request against the published rules before allowing access to the database. For example, when a student tries to change a menu price, Firestore checks whether the student is an administrator or the owner of that vendor. Since the student does not meet either condition, Firestore denies the request.
 
