@@ -41,3 +41,9 @@ and asking for commands to update the wrong name tag.
 - One thing AI got wrong and how i fixed it: The initial code suggested by ChatGPT still did not work because it still accessed vendor.menu from the json file. Now that the menu data is now migrated to Firestore, i modified it by using subscribeToMenu() to retrieve the menu data from the Firestore. The feature is now working again.
 
 
+## Week 7
+
+- Tools(s): ChatGPT
+- What i asked for: Changing layout for the vendor dashboard  to adapt my special feature
+- What i kept, rejected, or changed: I changed the current css for cart-name so that my special feature can fit inside each menu list
+- One thing AI got wrong and how i fixed it: The initial CSS suggestion did not arrange the menu item name and the Available checkbox properly. They appeared too far apart after I added the special ending time and button. I fixed this by changing the layout to flexbox and grouping the item name and Available checkbox together using a separate wrapper.
